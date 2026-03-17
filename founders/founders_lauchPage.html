@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Founders | The Synergy Algorithm</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* VARIABLES DE DESIGN LUXE */
+        :root {
+            --bg: #050505;
+            --card-bg: #0f0f0f;
+            --accent: #d4af37; /* Or Champagne */
+            --accent-hover: #f1d279;
+            --text-main: #ffffff;
+            --text-dim: #888888;
+            --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* RESET & BASE */
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* HEADER & LOGO */
+        header {
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(5,5,5,0.9), transparent);
+            backdrop-filter: blur(5px);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            letter-spacing: 5px;
+            color: var(--accent);
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .badge-status {
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            padding: 6px 15px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50px;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 5%;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 10vw, 5.5rem);
+            line-height: 1.1;
+            margin-bottom: 25px;
+            background: linear-gradient(to bottom, #ffffff 30%, #444444 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: var(--text-dim);
+            font-size: clamp(1rem, 3vw, 1.25rem);
+            max-width: 750px;
+            margin-bottom: 60px;
+            font-weight: 300;
+        }
+
+        /* GRILLE DE SÉLECTION (NICHES) */
+        .selection-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .niche-grid {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 50px;
+            width: 100%;
+            max-width: 800px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .niche-card {
+            background: var(--card-bg);
+            border: 1px solid #1a1a1a;
+            padding: 25px 40px;
+            flex: 1 1 200px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .niche-card:hover {
+            border-color: #333;
+            transform: translateY(-5px);
+        }
+
+        .niche-card.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        /* BOUTON D'ACTION */
+        .cta-button {
+            background: var(--accent);
+            color: #000;
+            border: none;
+            padding: 22px 60px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .cta-button:hover:not(:disabled) {
+            background: var(--accent-hover);
+            transform: scale(1.05);
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.2);
+        }
+
+        .cta-button:disabled {
+            background: #222;
+            color: #444;
+            cursor: not-allowed;
+            border: 1px solid #333;
+        }
+
+        /* FENÊTRE MODALE (FORMULAIRE) */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.98);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(15px);
+        }
+
+        .modal-content {
+            background: #0a0a0a;
+            width: 95%;
+            max-width: 550px;
+            padding: 50px;
+            border: 1px solid #222;
+            position: relative;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 30px; right: 30px;
+            color: var(--text-dim);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-btn:hover { color: #fff; }
+
+        /* FORMULAIRE DESIGN */
+        .form-group { margin-bottom: 25px; }
+        
+        label {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            background: #000;
+            border: 1px solid #222;
+            padding: 15px;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus { border-color: var(--accent); }
+
+        .success-state {
+            display: none;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 40px 5%;
+            text-align: center;
+            font-size: 0.65rem;
+            color: #333;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .niche-grid { flex-direction: column; }
+            .modal-content { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">Founders</a>
+        <div class="badge-status">Accès Privé • Mars 2026</div>
+    </header>
+
+    <main class="hero">
+        <h1>Bâtissez l'empire.<br>Pas seul.</h1>
+        <p class="subtitle">Le réseau ultra-sélectif qui utilise l'IA pour fusionner les compétences techniques et les visions stratégiques.</p>
+        
+        <p class="selection-title">Identifiez votre expertise</p>
+        <div class="niche-grid" id="nicheGrid">
+            <div class="niche-card" onclick="selectNiche(this, 'Technologie')">Technologie</div>
+            <div class="niche-card" onclick="selectNiche(this, 'Growth')">Growth</div>
+            <div class="niche-card" onclick="selectNiche(this, 'Design')">Design</div>
+        </div>
+
+        <button class="cta-button" id="mainCta" disabled>SÉLECTIONNEZ VOTRE PILIER</button>
+    </main>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            
+            <div id="formSection">
+                <h2 style="font-family: 'Playfair Display'; font-size: 2rem; margin-bottom: 10px;">Postuler au Cercle</h2>
+                <p style="color: #666; font-size: 0.9rem; margin-bottom: 30px;">L'algorithme Founders analyse votre potentiel de synergie.</p>
+
+                <form id="foundersForm">
+                    <div class="form-group">
+                        <label>Email Professionnel</label>
+                        <input type="email" required placeholder="nom@gmail.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Votre Accomplissement Majeur</label>
+                        <textarea rows="3" required placeholder="Décrivez un projet que vous avez porté..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Focus Industriel de Rêve</label>
+                        <select required>
+                            <option value="">Sélectionnez un secteur</option>
+                            <option>IA & Robotique</option>
+                            <option>Fintech & Web3</option>
+                            <option>Santé & BioTech</option>
+                            <option>Énergie & Climat</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="cta-button" style="width: 100%;">Soumettre ma candidature</button>
+                </form>
+            </div>
+
+            <div class="success-state" id="successState">
+                <div style="font-size: 4rem; color: var(--accent); margin-bottom: 20px;">✓</div>
+                <h2 style="font-family: 'Playfair Display'; font-size: 2rem; margin-bottom: 15px;">Dossier en Analyse</h2>
+                <p style="color: #888;">Votre profil a été injecté dans l'algorithme. Si une synergie de haut niveau est détectée, vous recevrez une invitation privée par email.</p>
+                <button onclick="location.reload()" class="cta-button" style="margin-top: 30px; background: none; border: 1px solid #333; color: #fff;">Retour</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Founders Private Network. Protections par chiffrement quantique.
+    </footer>
+
+    <script>
+        const nicheCards = document.querySelectorAll('.niche-card');
+        const mainCta = document.getElementById('mainCta');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const closeModal = document.getElementById('closeModal');
+        const foundersForm = document.getElementById('foundersForm');
+        const formSection = document.getElementById('formSection');
+        const successState = document.getElementById('successState');
+
+        let selectedExpertise = "";
+
+        // Gestion de la sélection des niches
+        function selectNiche(element, niche) {
+            nicheCards.forEach(card => card.classList.remove('active'));
+            element.classList.add('active');
+            
+            selectedExpertise = niche;
+            mainCta.disabled = false;
+            mainCta.innerText = "POSTULER EN TANT QUE " + niche;
+        }
+
+        // Ouverture du formulaire
+        mainCta.addEventListener('click', () => {
+            modalOverlay.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Empêcher le scroll
+        });
+
+        // Fermeture du formulaire
+        closeModal.addEventListener('click', () => {
+            modalOverlay.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Soumission du formulaire
+        foundersForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // On pourrait ici envoyer les données vers une API
+            console.log("Candidature envoyée pour :", selectedExpertise);
+            
+            // Animation de succès
+            formSection.style.display = 'none';
+            successState.style.display = 'block';
+        });
+
+        // Fermer la modale au clic extérieur
+        window.addEventListener('click', (e) => {
+            if (e.target == modalOverlay) {
+                modalOverlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+</body>
+</html>
